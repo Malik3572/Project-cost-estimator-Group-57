@@ -1,0 +1,33 @@
+log
+PROJECT DEVELOPMENT LOG
+
+
+
+PROJECT MEMBERS:
+- Kazeem Malik (Team Leader)
+- Alabi Deborah,Lawal Abolaji, Oladapo Oreoluwa, Akanle Shounbabara
+
+DEVELOPMENT STEPS:
+1. Chose project topic: "Project Cost Estimator and Timeline Analyzer"
+2. Designed the system using object-oriented programming principles.
+3. Wrote a monolithic version of the application.
+4. Tested monolithic code and ensured all features worked.
+5. Modularized the project into multiple folders and Python files.
+6. Added input validation and error handling.
+7. Created JSON file handling for data persistence.
+8. Wrote unit tests using the `unittest` module.
+9. Created documentation and reports.
+10. Packaged the project folder into a zip file for submission.
+
+CHALLENGES FACED:
+- Modularizing the monolithic code without breaking functionality.
+- Ensuring consistent data handling between modules.
+- Managing time effectively within the group.
+
+LESSONS LEARNED:
+- How to organize a Python project using modular structure.
+- Importance of separating concerns (logic, analysis, reporting).
+- Practical use of classes, file I/O, and error handling.
+
+COMMENTS:
+All tasks completed successfully. Ready for submission.

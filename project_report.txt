@@ -1,0 +1,131 @@
+PROJECT DOCUMENTATION: PROJECT COST ESTIMATOR AND TIMELINE ANALYZER
+
+1. PROJECT OVERVIEW AND GOALS
+The Project Cost Estimator and Timeline Analyzer is a Command Line Interface (CLI) application built with Python. It is designed to assist project managers, software teams, and students in planning and analyzing projects by providing comprehensive cost and schedule estimation, detecting resource conflicts, assessing task-based risks, and generating detailed reports.
+The tool simulates a real-world project management assistant by combining estimation strategies, task dependency resolution, timeline visualization, and risk identification into one CLI system. It makes use of modular object-oriented programming concepts, persistent data handling, and error-tolerant design to meet academic and practical software engineering standards.
+Goals:
+•	Provide three distinct methods for estimating project cost
+•	Accurately map out task timelines and dependencies
+•	Analyze scheduling risks and identify high-risk tasks
+•	Detect overlapping resource assignments
+•	Export a clear, readable project report for stakeholder review
+
+2. REQUIREMENTS SPECIFICATION
+Functional Requirements:
+•	Load tasks from a valid JSON file (tasks.json)
+•	Each task must include: name, duration, optional dependencies, and optional resources
+•	User selects a cost estimation method:
+o	Analogous (₦80/day)
+o	Parametric (₦100/day)
+o	Bottom-Up (₦120/day)
+•	Timeline analyzer schedules tasks based on dependency order
+•	The program calculates earliest start and end dates using CPM logic
+•	Risk analyzer flags tasks exceeding 10 days as high-risk
+•	Resource manager identifies scheduling conflicts for assigned personnel
+•	A report is generated summarizing:
+o	Cost estimate
+o	Task schedules
+o	Risk summary
+o	Resource conflicts
+Non-Functional Requirements:
+•	Strictly CLI — no GUI, no web interface
+•	Modular design with clearly separated concerns
+•	Fully object-oriented with inheritance and polymorphism
+•	Must use only Python 3.8+ and standard libraries
+•	All errors must be caught and logged using the logging module
+•	Every user input must be validated
+•	Code must support testability and maintainability
+System Requirements:
+•	Python 3.8 or later
+•	Works cross-platform: Windows, macOS, Linux
+•	Terminal/Command Prompt access
+•	Requires: main.py and tasks.json
+
+3. USER GUIDE
+How to Prepare and Use the Tool:
+Step 1: Prepare the JSON File
+Create a tasks.json file structured like this:
+[
+  {
+    "name": "Design",
+    "duration": 5,
+    "dependencies": [],
+    "resources": ["Designer"]
+  },
+  {
+    "name": "Development",
+    "duration": 10,
+    "dependencies": ["Design"],
+    "resources": ["Developer"]
+  },
+  {
+    "name": "Testing",
+    "duration": 7,
+    "dependencies": ["Development"],
+    "resources": ["Tester"]
+  }
+]
+Step 2: Run the Program
+Open your terminal and run the Python script:
+python project_cost_estimator.py
+Step 3: Navigate the CLI Menu
+•	Press 1 to load tasks and analyze
+•	Enter the filename (e.g., tasks.json)
+•	Choose cost estimation strategy (1, 2, or 3)
+•	View project analysis in the terminal
+•	Find project_report.txt saved in the current folder
+Step 4: Check the Logs
+•	Any errors encountered will be saved in project_log.txt
+•	Use logs to debug file format issues or missing values
+
+4. TECHNICAL DOCUMENTATION
+System Architecture
+This CLI system is modular and built around a core set of responsibilities:
+•	Task Management: Create, read, and validate project tasks from JSON.
+•	Estimation Engine: Use polymorphic classes to implement three cost estimation approaches.
+•	Timeline Analysis: Build a dependency graph and calculate earliest start/end using forward pass logic.
+•	Resource Scheduling: Check overlapping usage of human resources.
+•	Risk Analysis: Flag long tasks as high-risk for prioritization.
+•	Reporting: Export a well-structured summary file.
+Object-Oriented Structure
+•	Task: Represents a project task. Stores name, duration, dependencies, resources.
+•	BaseEstimator: Abstract class. Subclasses override estimate(task_list):
+o	AnalogousEstimator: Simple flat rate
+o	ParametricEstimator: Cost = duration × ₦100
+o	BottomUpEstimator: Highest precision, ₦120/day
+•	TimelineAnalyzer: Uses dependency resolution with deque to schedule tasks
+•	RiskAnalyzer: Flags any task with duration > 10
+•	ResourceManager: Stores resource calendars and detects overlaps
+•	ReportGenerator: Compiles all analysis into project_report.txt
+•	FileHandler: Opens and validates JSON files, manages exceptions
+•	Validator: Ensures valid menu selections, safe filenames using regex
+Standard Libraries Used
+•	json: Read/write .json task files
+•	datetime: Create and calculate task date ranges
+•	collections: Use of defaultdict, deque for dependency scheduling
+•	re: Regex input/file name validation
+•	logging: Logs exceptions and debug info to file
+•	unittest: Test framework for validators, estimators, timeline logic
+Input Validation
+•	Filenames must end in .json
+•	Menu inputs must be integers (1–3)
+•	File content is checked for required keys: name, duration
+•	Missing or wrong input types are caught and reported
+Error Handling
+•	All file loading, parsing, and task scheduling runs inside try/except
+•	Unexpected issues log to project_log.txt for developer tracing
+•	User-friendly error messages appear in terminal to guide correction
+Unit Testing
+•	unittest module is used to test:
+o	Estimation methods for accuracy
+o	Timeline sequencing (dependencies before dependent)
+o	Validator catching invalid options or filenames
+o	Risk detection logic with edge cases
+CONCLUSION
+This project fulfills all requirements for the CSC 202 Python Programming course. It combines practical software development with project management theory to deliver a CLI tool capable of:
+•	Managing tasks from file
+•	Estimating costs via inheritance and polymorphism
+•	Analyzing and resolving timelines using graph-based logic
+•	Detecting real-world resource planning problems
+•	Exporting reports suitable for team use or stakeholder updates
+The structure, documentation, input handling, and test coverage all demonstrate strong understanding of Python programming concepts, especially modular development, class design, and CLI application logic.
