@@ -19,3 +19,4 @@ class FileHandler:
             return []
         except json.JSONDecodeError:
             return []
+
